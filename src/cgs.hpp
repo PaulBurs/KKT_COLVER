@@ -6,7 +6,14 @@ template <typename Vec, typename Mat>
 Vec CGS(const Mat& A, const Vec& b, const Vec& x_0, const std::size_t iter, double epsilon) {
     Vec x = x_0;
     Vec r = b - A * x;
-    const Vec rt = r;
+    using Scalar = typename Vec::Scalar;
+    Vec rt = r;
+    const Vec ar = A * r;
+    const Scalar first = r.dot(ar);
+
+    if (std::abs(first) < 1e-12) {
+        rt += (first < 0 ? Scalar(-1) : Scalar(1)) * ar;
+    }
     Vec d = r;
     Vec u = r;
 
