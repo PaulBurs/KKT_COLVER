@@ -14,30 +14,48 @@ $$
 
 Для каждого набора активных ограничений $I$ решаем систему
 
-$$
+```math
 \begin{cases}
 Qx+c+A_I^\top\lambda_I=0,\\
 A_Ix=b_I.
 \end{cases}
-$$
+```
 
 Здесь $A_I$ и $b_I$ содержат строки и компоненты с индексами из $I$. Принимаем решение, для которого $Ax\le b$ и $\lambda_I\ge 0$.
 
 В блочной форме эта СЛАУ записывается как $Kz=r$
 
-$$
-\begin{pmatrix} Q & A_I^\top \\ A_I & 0 \end{pmatrix}
-\begin{pmatrix} x \\ \lambda_I \end{pmatrix}
-= \begin{pmatrix} -c \\ b_I \end{pmatrix}.
-$$
+```math
+\begin{pmatrix}
+Q & A_I^\top \\
+A_I & 0
+\end{pmatrix}
+\begin{pmatrix}
+x \\
+\lambda_I
+\end{pmatrix}
+= \begin{pmatrix}
+-c \\
+b_I
+\end{pmatrix}.
+```
 
 Идея: задача свелась к составлению $2^n$ СЛАУ вида
 
-$$
-\begin{pmatrix} Q & A_I^\top \\ A_I & 0 \end{pmatrix}
-\begin{pmatrix} x \\ \lambda_I \end{pmatrix}
-= \begin{pmatrix} -c \\ b_I \end{pmatrix},
-$$
+```math
+\begin{pmatrix}
+Q & A_I^\top \\
+A_I & 0
+\end{pmatrix}
+\begin{pmatrix}
+x \\
+\lambda_I
+\end{pmatrix}
+= \begin{pmatrix}
+-c \\
+b_I
+\end{pmatrix},
+```
 
 их решению и проверке условий допустимости.
 
